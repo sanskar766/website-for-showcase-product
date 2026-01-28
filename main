@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shop Name - Digital Catalog</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script> <!-- For CAPTCHA -->
+    <style>
+        /* Custom styles for premium feel */
+        .hero-slider { background-size: cover; background-position: center; animation: slide 8s infinite; height: 60vh; }
+        @keyframes slide { 0%, 100% { background-image: url('https://via.placeholder.com/1200x600?text=Hero+1'); } 50% { background-image: url('https://via.placeholder.com/1200x600?text=Hero+2'); } }
+        .card { border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-4px); }
+        .cta-sticky { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: none; }
+        @media (max-width: 768px) { .cta-sticky { display: block; } }
+        .zoom { cursor: pointer; transition: transform 0.3s; }
+        .zoom:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">Your Shop Name</h1>
+            <div class="space-x-2">
+                <button onclick="showPage('home')" class="text-gray-600 hover:text-blue-600">Home</button>
+                <button onclick="showPage('products')" class="text-gray-600 hover:text-blue-600">Products</button>
+                <button onclick="showPage('contact')" class="text-gray-600 hover:text-blue-600">Contact</button>
+                <a href="tel:+1234567890" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Call Now</a>
+                <a href="https://wa.me/1234567890" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">WhatsApp</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page">
+            <!-- Hero Section -->
+            <div class="hero-slider flex items-center justify-center text-white text-center">
+                <div class="bg-black bg-opacity-50 p-8 rounded-lg">
+                    <h2 class="text-4xl font-bold mb-4">Premium Products for Every Need</h2>
+                    <p class="text-xl mb-6">Discover genuine, ready-stock items at unbeatable prices.</p>
+                    <button onclick="showPage('products')" class="bg-blue-600 px-6 py-3 rounded-lg hover:bg-blue-700 mr-4">View Products</button>
+                </div>
+            </div>
+
+            <!-- Featured Categories -->
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h3 class="text-3xl font-bold text-center mb-12">Shop by Category</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="card p-6 text-center">
+                            <img src="https://via.placeholder.com/300x200?text=Electronics" alt="Electronics" class="w-full h-48 object-cover mb-4 rounded">
+                            <h4 class="text-xl font-semibold">Electronics</h4>
+                            <p class="text-gray-600">50+ Products</p>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <img src="https://via.placeholder.com/300x200?text=Furniture" alt="Furniture" class="w-full h-48 object-cover mb-4 rounded">
+                            <h4 class="text-xl font-semibold">Furniture</h4>
+                            <p class="text-gray-600">30+ Products</p>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <img src="https://via.placeholder.com/300x200?text=Clothing" alt="Clothing" class="w-full h-48 object-cover mb-4 rounded">
+                            <h4 class="text-xl font-semibold">Clothing</h4>
+                            <p class="text-gray-600">20+ Products</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="py-16 bg-gray-100">
+                <div class="container mx-auto px-4">
+                    <h3 class="text-3xl font-bold text-center mb-12">Featured Products</h3>
+                    <div class="flex overflow-x-auto space-x-6 md:grid md:grid-cols-4 md:gap-6 md:space-x-0">
+                        <div class="card p-4 min-w-64 bg-white">
+                            <img src="https://via.placeholder.com/250x200?text=Product+1" alt="Product 1" class="w-full h-48 object-cover mb-4 rounded zoom" onclick="viewProduct(1)">
+                            <h4 class="text-lg font-semibold">Wireless Headphones</h4>
+                            <p class="text-green-600 font-bold text-xl">$49.99</p>
+                            <span class="bg-green-200 text-green-800 px-2 py-1 rounded text-sm">In Stock</span>
+                            <button onclick="viewProduct(1)" class="block bg-blue-600 text-white text-center py-2 mt-4 rounded hover:bg-blue-700 w-full">View Details</button>
+                        </div>
+                        <!-- Add more products up to 8 -->
+                        <div class="card p-4 min-w-64 bg-white">
+                            <img src="https://via.placeholder.com/250x200?text=Product+2" alt="Product 2" class="w-full h-48 object-cover mb-4 rounded zoom" onclick="viewProduct(2)">
+                            <h4 class="text-lg font-semibold">Office Chair</h4>
+                            <p class="text-green-600 font-bold text-xl">$129.99</p>
+                            <span class="bg-yellow-200 text-yellow-800 px-2 py-1 rounded text-sm">Limited Stock</span>
+                            <button onclick="viewProduct(2)" class="block bg-blue-600 text-white text-center py-2 mt-4 rounded hover:bg-blue-700 w-full">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4 text-center">
+                    <h3 class="text-3xl font-bold mb-12">Why Choose Us?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                                <span class="text-2xl">📦</span>
+                            </div>
+                            <h4 class="text-xl font-semibold">Ready Stock</h4>
+                            <p class="text-gray-600">Always available for immediate pickup.</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                                <span class="text-2xl">✅</span>
+                            </div>
+                            <h4 class="text-xl font-semibold">Genuine Products</h4>
+                            <p class="text-gray-600">Authentic items from trusted suppliers.</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                                <span class="text-2xl">💰</span>
+                            </div>
+                            <h4 class="text-xl font-semibold">Best Pricing</h4>
+                            <p class="text-gray-600">Competitive prices with no hidden fees.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Product Listing Page -->
+        <section id="products" class="page hidden">
+            <div class="container mx-auto px-4 py-16">
+                <h2 class="text-3xl font-bold mb-8">All Products</h2>
+                <!-- Filters -->
+                <div class="mb-8 flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                    <select class="border p-2 rounded">
+                        <option>All Categories</option>
+                        <option>Electronics</option>
+                        <option>Furniture</option>
+                    </select>
+                    <input type="range" min="0" max="500" class="flex-1" id="priceRange">
+                    <select class="border p-2 rounded">
+                        <option>All Availability</option>
+                        <option>In Stock</option>
+                        <option>Limited Stock</option>
+                        <option>Out of Stock</option>
+                    </select>
+                </div>
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6" id="productGrid">
+                    <!-- Products loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Page -->
+        <section id="productDetail" class="page hidden">
+            <div class="container mx-auto px-4 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Image Gallery -->
+                    <div>
+                        <img id="productImage" src="https://via.placeholder.com/500x400?text=Product+Image" alt="Product" class="w-full h-96 object-cover rounded zoom" onclick="zoomImage()">
+                    </div>
+                    <!-- Product Info -->
+                    <div>
+                        <h2 id="productName" class="text-3xl font-bold mb-4">Product Name</h2>
+                        <p id="productPrice" class="text-2xl text-green-600 font-bold mb-2">$99.99</p>
+                        <span id="stockBadge" class="bg-green-200 text-green-800 px-2 py-1 rounded mb-4 inline-block">In Stock</span>
+                        <ul id="highlights" class="mb-4">
+                            <li>Highlight 1</li>
+                            <li>Highlight 2</li>
+                        </ul>
+                        <p id="description" class="mb-4">Detailed description here...</p>
+                        <table id="specs" class="w-full border-collapse border border-gray-300 mb-6">
+                            <tr><td class="border p-2">Spec 1</td><td class="border p-2">Value 1</td></tr>
+                        </table>
+                        <div class="space-x-4">
+                            <a href="tel:+1234567890" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">Call Now</a>
+                            <a href="https://wa.me/1234567890" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">WhatsApp</a>
+                            <button onclick="openInquiryModal()" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700">Enquire</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page hidden">
+            <div class="container mx-auto px-4 py-16">
+                <h2 class="text-3xl font-bold mb-8">Contact Us</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <p><strong>Address:</strong> 123 Shop Street, City, Country</p>
+                        <p><strong>Phone:</strong> <a href="tel:+1234567890" class="text-blue-600">+1234567890</a></p>
+                        <p><strong>Hours:</strong> Mon-Fri 9AM-6PM</p>
+                        <a href="https://wa.me/1234567890" class="bg-green-600 text-white px-4 py-2 rounded mt-4 inline-block">WhatsApp Us</a>
+                    </div>
+                    <div>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.835434509374!2d-122.41941548468182!3d37.77492977975902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064b5c5c5c5%3A0x4a6f5b5b5b5b5b5b!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1633020000000!5m2!1sen!2sus" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')" class="hover:text-blue-400">Home</a></li>
+                        <li><a href="#" onclick="showPage('products')" class="hover:text-blue-400">Products</a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="hover:text-blue-400">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <p>Phone: +1234567890</p>
+                    <p>Email: info@yourshop.com</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Follow Us</h4>
+                    <a href="#" class="mr-4 hover:text-blue-400">Facebook</a>
+                    <a href="#" class="hover:text-blue-400">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA for Mobile -->
+    <div class="cta-sticky">
+        <a href="tel:+1234567890" class="bg-blue-600 text-white p-4 rounded-full shadow-lg">📞</a>
+    </div>
+
+    <!-- Inquiry Modal -->
+    <div id="inquiryModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-6">Enquire About This Product</h3>
+            <form id="inquiryForm" onsubmit="submitInquiry(event)">
+                <input type="text" id="fullName" placeholder="Full Name" required class="border p-3 w-full mb-4 rounded">
+                <input type="tel" id="phone" placeholder="Phone" required pattern="[0-9]{10}" class="border p-3 w-full mb-4 rounded">
+                <input type="email" id="email" placeholder="Email (optional)" class="border p-3 w-full mb-4 rounded">
+                <textarea id="message" placeholder="Message" class="border p-3 w-full mb-4 rounded" rows="4"></textarea>
+                <div class="g-recaptcha mb-4" data-sitekey="your-recaptcha-site-key"></div> <!-- Add your reCAPTCHA key -->
+                <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 w-full">Submit Inquiry</button>
+            </form>
+            <button onclick="closeInquiryModal()" class="absolute top-4 right-4 text-gray-500">✕</button>
+        </div>
+    </div>
+
+    <!-- Thank You Modal -->
+    <
